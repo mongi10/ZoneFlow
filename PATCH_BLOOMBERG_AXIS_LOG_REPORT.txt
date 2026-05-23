@@ -1,0 +1,26 @@
+ZoneFlow — PATCH VALUATION CHART BLOOMBERG-LIKE AXIS/LOG
+
+Objectif validé :
+- Axe gauche pour indices actions.
+- Axe droit pour indicateurs macro/taux.
+- Log activable uniquement pour les indices.
+- Macro toujours linéaire sur axe droit.
+- Corrélation conservée sous le graphique et calculée sur les variations des séries affichées.
+- Aucun changement CPI / MONITOR / MACRO / cache CPI.
+
+Fichiers modifiés :
+- frontend/index.html
+- frontend/assets/app.js
+- frontend/assets/styles.css
+- backend/app/services/valuation_history_service.py
+
+Pourquoi backend/app/services/valuation_history_service.py est modifié :
+- Changement strictement limité au graphique multi-actifs.
+- 20Y passe de monthly à weekly pour respecter le comportement Bloomberg-like validé.
+- Version de cache multi-asset incrémentée pour éviter de relire un ancien cache mensuel.
+- Aucun code CPI/inflation n'est modifié.
+
+Contrôles exécutés :
+- node --check frontend/assets/app.js : OK
+- python -m py_compile backend/app/services/valuation_history_service.py : OK
+- Diff projet : uniquement les 4 fichiers listés ci-dessus.

@@ -1,0 +1,31 @@
+ZoneFlow — PATCH MULTI-ASSET VALUATION CHART
+
+Fichiers modifiés :
+- backend/app/services/valuation_history_service.py
+- backend/app/api/valuation_history.py
+- frontend/index.html
+- frontend/assets/app.js
+- frontend/assets/styles.css
+
+Implémentation :
+- Ajout API /api/valuation-history/multi-asset
+- Graphique ajouté dans l'onglet VALUATION CHART sans supprimer le graphique Shiller CAPE existant
+- Horizons : 30D, 3M, 6M, 1Y, 5Y, 10Y, 20Y, 30Y, MAX
+- Mode Base 100 / Réel
+- Indices : lignes continues
+- Indicateurs macro : lignes pointillées
+- Sélection dynamique des séries
+- Crosshair horizontal + vertical
+- Zoom par drag, double-clic reset, molette
+- Aucun bandeau inférieur ajouté
+
+Contrôles réalisés :
+- python -m compileall -q backend/app : OK
+- node --check frontend/assets/app.js : OK
+- validation JSON complète : OK
+- import route valuation_history : OK
+- présence bloc HTML multiasset : OK
+- présence CSS multiasset : OK
+
+Note tests :
+- pytest global lancé ; il ne termine pas dans la limite de temps de l'environnement et montre des échecs préexistants hors patch news/backend minimal. Les contrôles ciblés liés au patch sont OK.

@@ -1,0 +1,37 @@
+PATCH_ROLLING_CORRELATION_ONLY_REPORT
+
+Base utilisée : ZoneFlow_BLOOMBERG_AXIS_LOG_FULL.zip (version avec axe secondaire + log fonctionnels).
+
+Objectif : corriger uniquement le calcul de la courbe de corrélation.
+
+Fichier modifié :
+- ZoneFlow/frontend/assets/app.js
+
+Modification réalisée :
+- remplacement de la corrélation cumulative depuis le début de l'horizon par une vraie corrélation roulante.
+- calcul toujours fait sur les variations / rendements des séries affichées.
+- conservation du graphique principal, du mode log, de l'axe secondaire et du rendu existant.
+
+Fenêtres de corrélation :
+- 30D  : 10 observations
+- 3M   : 20 observations
+- 6M   : 30 observations
+- 1Y   : 60 observations
+- 5Y   : 120 observations
+- 10Y  : 52 observations
+- 20Y  : 104 observations
+- 30Y  : 36 observations
+- MAX  : 36 observations
+
+Non modifié :
+- backend/
+- data/cache/
+- CPI
+- MONITOR
+- MACRO
+- index.html
+- styles.css
+
+Tests :
+- node --check frontend/assets/app.js : OK
+- diff de modification : limité à buildMultiAssetCorrelationPoints + ajout multiAssetCorrelationWindow.

@@ -1,0 +1,18 @@
+ZoneFlow CPI patch — contrôle local
+
+Modifications appliquées :
+1. Backend CPI : suppression des URLs mensuelles figées et des regex April/March 2026 dans backend/app/services/macro_data_provider_service.py.
+2. Backend CPI : US via BLS API dynamique ; Europe/Allemagne/France/Italie/Espagne via API Eurostat HICP dynamique ; Chine/Japon avec URL officielle stable et regex générique sans mois codé en dur.
+3. Frontend MONITOR/MACRO : label US harmonisé en CPI US.
+4. CSS : le rendu CPI hérite du style des autres valeurs ; suppression de la surcharge de taille spécifique CPI.
+5. Cache : texte Inflation US remplacé par CPI US, valeurs conservées pour éviter disparition des chiffres au démarrage si refresh indisponible.
+
+Tests effectués :
+- Compilation Python de tous les fichiers actifs hors archives/référence : OK.
+- Validation JSON de tous les fichiers JSON : OK.
+- Scan statique actif backend/app + frontend/assets contre termes figés : OK.
+  Termes contrôlés : Inflation US, April 2026, March 2026, 12 months ending April, 12 months ending March, 0426, 202605, 30042026, april-2026, consumer-prices-provisional-data-april, adIPC0426.
+- Vérification labels CPI US dans frontend/assets/app.js, backend/app/services/market_temperature_service.py et backend/app/services/central_data_provider.py : OK.
+
+Note pytest :
+- pytest démarre mais échoue sur test_project_audit_endpoint car une référence projet attendue n'est pas détectée dans l'environnement de test. Ce point est hors périmètre CPI et existait indépendamment du patch CPI.

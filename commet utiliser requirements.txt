@@ -1,0 +1,47 @@
+3. Comment l’utiliser ?
+Étape A — Ouvrir PowerShell
+
+Va dans le dossier :
+
+cd "D:\Finance\Plateforme Bloomberg\Analyse macro"
+4. Installer automatiquement toutes les bibliothèques
+
+Tape simplement :
+
+pip install -r requirements.txt
+
+Et Python va tout installer automatiquement.
+
+5. Ensuite lancer ton programme
+py "Market_Regime_Engine_V4_6_7_13_FULL_STOXX600_SMART_CACHE_AUTO_UPDATE.py"
+6. Pourquoi c’est important ?
+
+Sans requirements.txt :
+
+tu oublies des bibliothèques ;
+ça casse sur un autre PC ;
+tu ne sais plus ce qu’il faut installer.
+
+Avec requirements.txt :
+
+une seule commande installe tout ;
+ton projet devient propre ;
+reproductible ;
+professionnel ;
+indispensable pour ZoneFlow.
+7. Workflow ultra simple recommandé
+Une seule fois
+Installer les dépendances
+pip install -r requirements.txt
+Ensuite à chaque utilisation
+Aller dans le dossier
+cd "D:\Finance\Plateforme Bloomberg\Analyse macro"
+Lancer
+py "Market_Regime_Engine_V4_6_7_13_FULL_STOXX600_SMART_CACHE_AUTO_UPDATE.py"
+8. Si pip ne fonctionne pas
+
+Utilise :
+
+py -m pip install -r requirements.txt
+
+C’est la méthode la plus fiable sous Windows.

@@ -1,0 +1,16 @@
+Final institutional macro color/regime correction.
+
+Changes:
+- Fixed real macro heatmap thresholds
+- Fixed inflation regime labels
+- Added intermediate 'Sous pression'
+- Fixed restrictive inflation state
+- Fixed broken financial condition logic
+- Unified institutional color ladder
+
+Color ladder:
+80+  -> blue (désinflation)
+65+  -> green (neutre)
+55+  -> yellow (sous pression)
+40+  -> orange (élevée)
+<40  -> red (restrictive)

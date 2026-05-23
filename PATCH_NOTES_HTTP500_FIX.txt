@@ -1,0 +1,4 @@
+Fixed HTTP 500 crashes caused by NoneType.get() in company valuation tables.
+Added safe_dict() and validate_company_payload().
+Secured dcf/valuation/scores/ratios/metrics access.
+Removed broken auto-injected patch lines.

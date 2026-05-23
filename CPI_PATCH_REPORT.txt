@@ -1,0 +1,12 @@
+ZoneFlow CPI Manual-Only Patch Applied
+
+Changes:
+- backend/app/services/macro_data_provider_service.py
+- backend/app/services/central_data_provider.py
+- backend/app/services/cpi_provider_service.py
+
+Result:
+- CPI now connected only to manual input flow.
+- Official CPI providers disabled.
+- CPI cache files removed.
+- Missing CPI returns unavailable state instead of fallback.

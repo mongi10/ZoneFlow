@@ -1,0 +1,10 @@
+Targeted institutional inflation fix applied.
+
+- Added 'Sous pression' regime
+- Unified inflation tones/colors
+- Removed excessive neutral classification
+- Improved institutional inflation wording
+
+Patched:
+frontend/assets/app.js
+backend/app/core/macro_engine/interpretation.py

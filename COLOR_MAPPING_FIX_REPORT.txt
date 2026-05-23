@@ -1,0 +1,6 @@
+Institutional inflation color mapping fix applied.
+
+Neutre -> vert
+Sous pression -> jaune
+Élevée -> orange
+Restrictive -> rouge
